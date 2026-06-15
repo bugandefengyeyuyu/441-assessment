@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | JB Hi-Fi Online Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="cart-page">
+
+<header>
+    <div class="header-container">
+        <a href="index.html"><img src="assets/logo.png" alt="JB Hi-Fi" class="logo" onerror="this.style.display='none';this.nextSibling.style.display='inline';"><span style="display:none;color:white;font-size:1.5rem;font-weight:bold;">JB Hi-Fi</span></a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="cart.html" class="active">Cart</a>
+            <a href="admin.html">Admin</a>
+            <a href="about.html">About Us</a>
+            <a href="support.html">Support</a>
+            <a href="feedback.html">Feedback</a>
+        </nav>
+        <a href="cart.html" class="cart-icon" title="View Cart">
+            <i class="fa fa-shopping-cart"></i>
+            <span id="cart-count" class="cart-badge">0</span>
+        </a>
+    </div>
+</header>
+
+<section class="page-header">
+    <div class="container">
+        <h1><i class="fa fa-shopping-cart"></i> Your Shopping Cart</h1>
+        <p>Review your items, apply coupons, and proceed to checkout.</p>
+    </div>
+</section>
+
+<div class="container" style="max-width:900px;">
+
+    <div style="background:white;border-radius:8px;padding:1.5rem;margin-bottom:1.5rem;box-shadow:0 3px 6px rgba(0,0,0,0.1);">
+        <h3 style="color:#0070c0;margin-bottom:1rem;">Customer Login</h3>
+        <p style="color:#666;font-size:0.9rem;margin-bottom:1rem;">Please log in before placing your order. If you do not have an account, <a href="admin.html">register here</a>.</p>
+        <div class="form-row">
+            <div class="form-group"><label for="cust-login-user">Username</label><input type="text" id="cust-login-user" placeholder="Enter username"></div>
+            <div class="form-group"><label for="cust-login-pass">Password</label><input type="password" id="cust-login-pass" placeholder="Enter password"></div>
+        </div>
+        <button class="btn btn-primary" onclick="customerLogin()">Login</button>
+        <span id="cust-login-status" style="margin-left:1rem;color:#198754;display:none;">Logged in!</span>
+    </div>
+
+    <div id="cart-items" style="background:white;border-radius:8px;padding:1.5rem;margin-bottom:1.5rem;box-shadow:0 3px 6px rgba(0,0,0,0.1);">
+        <p class="empty-cart">Your cart is empty!</p>
+    </div>
+
+    <div id="saved-later" style="background:white;border-radius:8px;padding:1.5rem;margin-bottom:1.5rem;box-shadow:0 3px 6px rgba(0,0,0,0.1);"></div>
+
+    <div style="background:white;border-radius:8px;padding:1.5rem;margin-bottom:1.5rem;box-shadow:0 3px 6px rgba(0,0,0,0.1);">
+        <h3 style="color:#0070c0;margin-bottom:1rem;">Order Summary</h3>
+        <div class="coupon-section">
+            <input type="text" id="coupon-code" placeholder="Enter coupon code (e.g. SAVE10)">
+            <button class="btn btn-success" onclick="applyCoupon()">Apply</button>
+        </div>
+        <div class="shipping-section">
+            <label style="font-weight:600;display:block;margin-bottom:0.5rem;">Shipping Method</label>
+            <select id="shipping-select">
+                <option value="0">Standard Shipping - Free</option>
+                <option value="9.99">Express Shipping - $9.99</option>
+                <option value="19.99">Next Day Delivery - $19.99</option>
+            </select>
+        </div>
+        <div class="cart-totals">
+            <div class="total-row"><span class="label">Subtotal:</span><span class="value" id="subtotal">$0.00</span></div>
+            <div class="total-row"><span class="label">GST (10%):</span><span class="value" id="gst">$0.00</span></div>
+            <div class="total-row"><span class="label">Shipping:</span><span class="value" id="shipping">$0.00</span></div>
+            <div class="total-row"><span class="label">Coupon:</span><span class="value" id="coupon">$0.00</span></div>
+            <div class="total-row total-final"><span class="label">Total:</span><span class="value" id="total">$0.00</span></div>
+        </div>
+        <div style="display:flex;gap:1rem;margin-top:1rem;">
+            <button class="btn btn-danger btn-full" onclick="clearCart()">Clear Cart</button>
+            <button class="btn btn-success btn-full" onclick="checkout()"><i class="fa fa-lock"></i> Checkout</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast">Added to cart!</div>
+
+<footer>
+    <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+    <p>&copy; 2026 ICTWEB441 Student Project | Serili | Class IT1</p>
+    <p>This is a student project for educational purposes only.</p>
+</footer>
+
+<script>
+function customerLogin() {
+    var user = document.getElementById('cust-login-user').value;
+    var pass = document.getElementById('cust-login-pass').value;
+    var customers = JSON.parse(localStorage.getItem('jbHiFiCustomers') || '[]');
+    var found = customers.find(function(c) { return c.username === user && c.password === pass; });
+    if (found) {
+        document.getElementById('cust-login-status').style.display = 'inline';
+        document.getElementById('cust-login-status').textContent = 'Welcome, ' + found.fullName + '!';
+        alert('Login successful! Welcome, ' + found.fullName + '!');
+    } else {
+        alert('Invalid username or password. Please register on the Admin page first.');
+    }
+}
+</script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JB Hi-Fi - Australia's Largest Home Entertainment Retailer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <a href="index.html"><img src="assets/logo.png" alt="JB Hi-Fi" class="logo" onerror="this.style.display='none';this.nextSibling.style.display='inline';"><span style="display:none;color:white;font-size:1.5rem;font-weight:bold;">JB Hi-Fi</span></a>
+        <nav>
+            <a href="index.html" class="active">Home</a>
+            <a href="products.html">Products</a>
+            <a href="cart.html">Cart</a>
+            <a href="admin.html">Admin</a>
+            <a href="about.html">About Us</a>
+            <a href="support.html">Support</a>
+            <a href="feedback.html">Feedback</a>
+        </nav>
+        <a href="cart.html" class="cart-icon" title="View Cart">
+            <i class="fa fa-shopping-cart"></i>
+            <span id="cart-count" class="cart-badge">0</span>
+        </a>
+    </div>
+</header>
+
+<section class="hero">
+    <video autoplay muted loop poster="assets/hero-fallback.jpg">
+        <source src="assets/hero.mp4" type="video/mp4">
+    </video>
+    <div class="hero-content">
+        <h1>Welcome to JB Hi-Fi Online Store</h1>
+        <p>Australia's largest home entertainment retailer — the best deals on electronics, computers, gaming, and more.</p>
+        <a href="products.html" class="cta-btn">Shop Now <i class="fa fa-arrow-right"></i></a>
+    </div>
+</section>
+
+<section class="carousel-section">
+    <div class="carousel-container" id="carousel">
+        <div class="carousel-slides">
+            <div class="carousel-slide"><span>Big Screen Sale — Up to 30% Off TVs</span></div>
+            <div class="carousel-slide"><span>New Gaming Arrivals — PS5 & Xbox in Stock</span></div>
+            <div class="carousel-slide"><span>Headphone Deals — Premium Sound from $99</span></div>
+        </div>
+        <button class="carousel-prev"><i class="fa fa-chevron-left"></i></button>
+        <button class="carousel-next"><i class="fa fa-chevron-right"></i></button>
+    </div>
+</section>
+
+<section class="features container">
+    <h2>Why Shop With JB Hi-Fi</h2>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <i class="fa fa-truck-fast"></i>
+            <h3>Fast Delivery</h3>
+            <p>Free shipping on orders over $99. Same-day delivery available in metro areas.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fa fa-shield-halved"></i>
+            <h3>Price Guarantee</h3>
+            <p>Found a lower price? We'll match it. Best price guarantee on all products.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fa fa-headset"></i>
+            <h3>Expert Support</h3>
+            <p>Australian-based support team ready to help you 7 days a week.</p>
+        </div>
+    </div>
+</section>
+
+<section class="container" style="margin-bottom:3rem;">
+    <h2 class="section-title">Featured Products</h2>
+    <div class="product-grid" id="featured-products"></div>
+</section>
+
+<footer>
+    <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+    <p>&copy; 2026 ICTWEB441 Student Project | Serili | Class IT1</p>
+    <p>This is a student project for educational purposes only.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

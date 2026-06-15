@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | JB Hi-Fi Online Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <a href="index.html"><img src="assets/logo.png" alt="JB Hi-Fi" class="logo" onerror="this.style.display='none';this.nextSibling.style.display='inline';"><span style="display:none;color:white;font-size:1.5rem;font-weight:bold;">JB Hi-Fi</span></a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="cart.html">Cart</a>
+            <a href="admin.html" class="active">Admin</a>
+            <a href="about.html">About Us</a>
+            <a href="support.html">Support</a>
+            <a href="feedback.html">Feedback</a>
+        </nav>
+        <a href="cart.html" class="cart-icon" title="View Cart">
+            <i class="fa fa-shopping-cart"></i>
+            <span id="cart-count" class="cart-badge">0</span>
+        </a>
+    </div>
+</header>
+
+<section class="page-header">
+    <div class="container">
+        <h1><i class="fa fa-lock"></i> Admin Panel</h1>
+        <p>Manage products, view orders, and register customers.</p>
+    </div>
+</section>
+
+<div class="container">
+
+    <!-- Login Section -->
+    <div id="admin-login" class="admin-section">
+        <h2>Admin Login</h2>
+        <form id="login-form">
+            <div class="form-row">
+                <div class="form-group"><label for="username">Username</label><input type="text" id="username" required></div>
+                <div class="form-group"><label for="password">Password</label><input type="password" id="password" required></div>
+            </div>
+            <button type="submit" class="btn btn-primary">Login</button>
+            <button type="button" class="btn btn-danger hidden" id="logout-btn" onclick="handleLogout()">Logout</button>
+        </form>
+    </div>
+
+    <!-- Add Product Section -->
+    <div id="add-product-section" class="admin-section hidden">
+        <h2>Add New Product</h2>
+        <form id="add-product-form">
+            <div class="form-row">
+                <div class="form-group"><label for="pname">Product Name</label><input type="text" id="pname" required></div>
+                <div class="form-group"><label for="pprice">Price (AUD)</label><input type="number" id="pprice" step="0.01" min="0" required></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label for="pcategory">Category</label>
+                    <select id="pcategory" required>
+                        <option value="">Select Category</option>
+                        <option value="Smartphones">Smartphones</option>
+                        <option value="Laptops & Computers">Laptops & Computers</option>
+                        <option value="Gaming Consoles">Gaming Consoles</option>
+                        <option value="Audio & Headphones">Audio & Headphones</option>
+                        <option value="TVs & Home Entertainment">TVs & Home Entertainment</option>
+                        <option value="Wearables">Wearables</option>
+                        <option value="Home Appliances">Home Appliances</option>
+                        <option value="Smart Home">Smart Home</option>
+                    </select>
+                </div>
+                <div class="form-group"><label for="pstock">Stock</label><input type="number" id="pstock" min="0" required></div>
+            </div>
+            <div class="form-group"><label for="pimage">Image Filename</label><input type="text" id="pimage" placeholder="images/filename.jpg" required></div>
+            <div class="form-group"><label for="pdesc">Description</label><textarea id="pdesc" required></textarea></div>
+            <button type="submit" class="btn btn-success">Add Product</button>
+        </form>
+    </div>
+
+    <!-- Product Management Grid -->
+    <div id="admin-product-grid-section" class="admin-section hidden">
+        <h2>Manage Products</h2>
+        <div class="product-grid" id="product-grid"></div>
+    </div>
+
+    <!-- Customer Registration -->
+    <div id="customer-registration" class="registration-section">
+        <h2>Customer Registration</h2>
+        <form id="register-form">
+            <div class="form-row">
+                <div class="form-group"><label for="cust-username">Username</label><input type="text" id="cust-username" required></div>
+                <div class="form-group"><label for="cust-fullname">Full Name</label><input type="text" id="cust-fullname" required></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label for="cust-email">Email</label><input type="email" id="cust-email" required></div>
+                <div class="form-group"><label for="cust-phone">Phone</label><input type="tel" id="cust-phone" required></div>
+            </div>
+            <div class="form-group"><label for="cust-password">Password</label><input type="password" id="cust-password" required></div>
+            <button type="submit" class="btn btn-primary">Register Customer</button>
+        </form>
+        <div id="register-ack" class="hidden acknowledgement" style="margin-top:1rem;">
+            <h3 style="color:#198754;"><i class="fa fa-check-circle"></i> Registration Successful!</h3>
+            <p style="margin:1rem 0;">Customer account created:</p>
+            <div id="ack-details"></div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Edit Modal -->
+<div class="modal-overlay" id="edit-modal">
+    <div class="modal">
+        <span class="close-modal" onclick="closeEditModal()">&times;</span>
+        <h2>Edit Product</h2>
+        <form id="edit-product-form">
+            <input type="hidden" id="edit-product-id">
+            <div class="form-row">
+                <div class="form-group"><label>Name</label><input type="text" id="edit-product-name" required></div>
+                <div class="form-group"><label>Price</label><input type="number" id="edit-product-price" step="0.01" required></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>Category</label>
+                    <select id="edit-product-category" required>
+                        <option value="Smartphones">Smartphones</option>
+                        <option value="Laptops & Computers">Laptops & Computers</option>
+                        <option value="Gaming Consoles">Gaming Consoles</option>
+                        <option value="Audio & Headphones">Audio & Headphones</option>
+                        <option value="TVs & Home Entertainment">TVs & Home Entertainment</option>
+                        <option value="Wearables">Wearables</option>
+                        <option value="Home Appliances">Home Appliances</option>
+                        <option value="Smart Home">Smart Home</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Stock</label><input type="number" id="edit-product-stock" required></div>
+            </div>
+            <div class="form-group"><label>Image</label><input type="text" id="edit-product-image" required></div>
+            <div class="form-group"><label>Description</label><textarea id="edit-product-desc" required></textarea></div>
+            <button type="submit" class="btn btn-success">Update Product</button>
+        </form>
+    </div>
+</div>
+
+<div class="toast" id="toast">Notification</div>
+
+<footer>
+    <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+    <p>&copy; 2026 ICTWEB441 Student Project | Serili | Class IT1</p>
+    <p>This is a student project for educational purposes only.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

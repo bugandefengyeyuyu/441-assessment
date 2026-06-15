@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Feedback | JB Hi-Fi Online Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <a href="index.html"><img src="assets/logo.png" alt="JB Hi-Fi" class="logo" onerror="this.style.display='none';this.nextSibling.style.display='inline';"><span style="display:none;color:white;font-size:1.5rem;font-weight:bold;">JB Hi-Fi</span></a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="cart.html">Cart</a>
+            <a href="admin.html">Admin</a>
+            <a href="about.html">About Us</a>
+            <a href="support.html">Support</a>
+            <a href="feedback.html" class="active">Feedback</a>
+        </nav>
+        <a href="cart.html" class="cart-icon" title="View Cart">
+            <i class="fa fa-shopping-cart"></i>
+            <span id="cart-count" class="cart-badge">0</span>
+        </a>
+    </div>
+</header>
+
+<section class="page-header">
+    <div class="container">
+        <h1><i class="fa fa-comments"></i> Customer Feedback</h1>
+        <p>Share your experience. We value your opinion!</p>
+    </div>
+</section>
+
+<div class="container" style="max-width:700px;">
+
+    <div class="feedback-section">
+        <h2>Share Your Feedback</h2>
+        <form id="feedback-form">
+            <div class="form-row">
+                <div class="form-group"><label for="fb-name">Your Name</label><input type="text" id="fb-name" required></div>
+                <div class="form-group"><label for="fb-email">Email</label><input type="email" id="fb-email" required></div>
+            </div>
+            <div class="form-group">
+                <label>Rating</label>
+                <div class="star-rating">
+                    <span class="star" data-rating="1">★</span>
+                    <span class="star" data-rating="2">★</span>
+                    <span class="star" data-rating="3">★</span>
+                    <span class="star" data-rating="4">★</span>
+                    <span class="star" data-rating="5">★</span>
+                </div>
+            </div>
+            <div class="form-group"><label for="fb-comment">Your Comment</label><textarea id="fb-comment" rows="4" required></textarea></div>
+            <button type="submit" class="btn btn-primary btn-full"><i class="fa fa-paper-plane"></i> Submit Feedback</button>
+        </form>
+    </div>
+
+    <div class="feedback-section">
+        <h2>What Customers Say</h2>
+        <div id="feedback-list" class="feedback-list"></div>
+    </div>
+
+</div>
+
+<footer>
+    <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+    <p>&copy; 2026 ICTWEB441 Student Project | Serili | Class IT1</p>
+    <p>This is a student project for educational purposes only.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

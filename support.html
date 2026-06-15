@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & Support | JB Hi-Fi Online Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <a href="index.html"><img src="assets/logo.png" alt="JB Hi-Fi" class="logo" onerror="this.style.display='none';this.nextSibling.style.display='inline';"><span style="display:none;color:white;font-size:1.5rem;font-weight:bold;">JB Hi-Fi</span></a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="cart.html">Cart</a>
+            <a href="admin.html">Admin</a>
+            <a href="about.html">About Us</a>
+            <a href="support.html" class="active">Support</a>
+            <a href="feedback.html">Feedback</a>
+        </nav>
+        <a href="cart.html" class="cart-icon" title="View Cart">
+            <i class="fa fa-shopping-cart"></i>
+            <span id="cart-count" class="cart-badge">0</span>
+        </a>
+    </div>
+</header>
+
+<section class="page-header">
+    <div class="container">
+        <h1><i class="fa fa-headset"></i> Help & Support</h1>
+        <p>We're here to help. Contact us or browse our FAQ.</p>
+    </div>
+</section>
+
+<div class="container">
+    <div class="support-grid">
+        <div>
+            <div class="contact-info">
+                <h3>Contact Us</h3>
+                <p><i class="fa fa-envelope"></i> <strong>Email:</strong> support@jbhifi.com.au</p>
+                <p><i class="fa fa-phone"></i> <strong>Phone:</strong> 1300 524 643</p>
+                <p><i class="fa fa-location-dot"></i> <strong>Address:</strong> Level 4, 60 City Road, Southbank VIC 3006</p>
+                <p><i class="fa fa-clock"></i> <strong>Hours:</strong> Mon-Fri 9am-7pm AEST | Sat-Sun 10am-5pm</p>
+            </div>
+
+            <div class="faq-section" style="margin-top:2rem;">
+                <h3>Frequently Asked Questions</h3>
+                <div class="faq-item">
+                    <h4>What is your return policy?</h4>
+                    <p>We offer a 30-day return policy on most items. Products must be in original condition with all accessories. Simply bring your receipt to any JB Hi-Fi store or contact our support team for online returns.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>How long does shipping take?</h4>
+                    <p>Standard shipping takes 3-7 business days within Australia. Express shipping delivers within 1-2 business days. Next-day delivery is available for metro areas on orders placed before 2pm.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Do you offer price matching?</h4>
+                    <p>Yes. If you find a lower price from an authorised Australian retailer, we'll match it. Simply show proof of the lower price in-store or contact us online with the competitor's link.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>How do I track my order?</h4>
+                    <p>Once your order is dispatched, you will receive an email with tracking information. You can also contact our support team with your order number for assistance.</p>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <div class="contact-info">
+                <h3>Send Us a Message</h3>
+                <form id="support-form">
+                    <div class="form-group"><label for="support-name">Your Name</label><input type="text" id="support-name" required></div>
+                    <div class="form-group"><label for="support-email">Email Address</label><input type="email" id="support-email" required></div>
+                    <div class="form-group"><label for="support-message">Message</label><textarea id="support-message" rows="5" required></textarea></div>
+                    <button type="submit" class="btn btn-primary btn-full"><i class="fa fa-paper-plane"></i> Send Message</button>
+                </form>
+            </div>
+
+            <div class="flowchart-section">
+                <h3 style="color:#0070c0;margin-bottom:1rem;">Support Process</h3>
+                <img src="assets/support-flowchart.png" alt="Support Flowchart" id="flowchart-img" onerror="this.alt='Support Flowchart: User Submission -> System Received -> Support Handled -> Reply Sent';this.style.display='none';">
+                <div style="background:white;padding:1.5rem;border-radius:8px;box-shadow:0 3px 6px rgba(0,0,0,0.1);margin-top:0.5rem;">
+                    <p style="text-align:center;color:#0070c0;font-weight:bold;font-size:1.1rem;">User Submission &rarr; System Received &rarr; Support Handled &rarr; Reply Sent</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+    <p>&copy; 2026 ICTWEB441 Student Project | Serili | Class IT1</p>
+    <p>This is a student project for educational purposes only.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | JB Hi-Fi Online Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <a href="index.html"><img src="assets/logo.png" alt="JB Hi-Fi" class="logo" onerror="this.style.display='none';this.nextSibling.style.display='inline';"><span style="display:none;color:white;font-size:1.5rem;font-weight:bold;">JB Hi-Fi</span></a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html" class="active">Products</a>
+            <a href="cart.html">Cart</a>
+            <a href="admin.html">Admin</a>
+            <a href="about.html">About Us</a>
+            <a href="support.html">Support</a>
+            <a href="feedback.html">Feedback</a>
+        </nav>
+        <a href="cart.html" class="cart-icon" title="View Cart">
+            <i class="fa fa-shopping-cart"></i>
+            <span id="cart-count" class="cart-badge">0</span>
+        </a>
+    </div>
+</header>
+
+<section class="page-header">
+    <div class="container">
+        <h1>All Products</h1>
+        <p>Browse our full catalog of electronics, gaming, audio, and more.</p>
+    </div>
+</section>
+
+<div class="container main-layout">
+    <div class="products-section">
+        <div class="category-filter">
+            <label>Filter:</label>
+            <button class="filter-btn active" data-category="" onclick="filterByCategory('')">All</button>
+            <button class="filter-btn" data-category="Smartphones" onclick="filterByCategory('Smartphones')">Smartphones</button>
+            <button class="filter-btn" data-category="Laptops & Computers" onclick="filterByCategory('Laptops & Computers')">Laptops & Computers</button>
+            <button class="filter-btn" data-category="Gaming Consoles" onclick="filterByCategory('Gaming Consoles')">Gaming Consoles</button>
+            <button class="filter-btn" data-category="Audio & Headphones" onclick="filterByCategory('Audio & Headphones')">Audio & Headphones</button>
+            <button class="filter-btn" data-category="TVs & Home Entertainment" onclick="filterByCategory('TVs & Home Entertainment')">TVs & Home Entertainment</button>
+            <button class="filter-btn" data-category="Wearables" onclick="filterByCategory('Wearables')">Wearables</button>
+            <button class="filter-btn" data-category="Home Appliances" onclick="filterByCategory('Home Appliances')">Home Appliances</button>
+            <button class="filter-btn" data-category="Smart Home" onclick="filterByCategory('Smart Home')">Smart Home</button>
+        </div>
+        <div class="product-grid" id="product-grid"></div>
+    </div>
+
+    <aside class="cart-section">
+        <h2><i class="fa fa-shopping-cart"></i> Shopping Cart</h2>
+        <div id="cart-items"><p class="empty-cart">Your cart is empty!</p></div>
+        <div class="cart-totals">
+            <div class="total-row"><span class="label">Subtotal:</span><span class="value" id="subtotal">$0.00</span></div>
+            <div class="total-row"><span class="label">GST (10%):</span><span class="value" id="gst">$0.00</span></div>
+            <div class="total-row total-final"><span class="label">Total:</span><span class="value" id="total">$0.00</span></div>
+        </div>
+        <button class="btn btn-danger btn-full" onclick="clearCart()" style="margin-top:0.5rem;">Clear Cart</button>
+    </aside>
+</div>
+
+<div class="modal-overlay" id="product-modal">
+    <div class="modal" id="modal-content"></div>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img id="lightbox-img" src="" alt="Product Preview">
+</div>
+
+<div class="toast" id="toast">Added to cart!</div>
+
+<footer>
+    <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+    <p>&copy; 2026 ICTWEB441 Student Project | Serili | Class IT1</p>
+    <p>This is a student project for educational purposes only.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+[
+    {
+        "id": 1,
+        "name": "iPhone 16 128GB",
+        "price": 1299.00,
+        "category": "Smartphones",
+        "description": "Latest Apple iPhone 16 with A18 chip, 128GB storage, 6.1-inch Super Retina XDR display, and advanced camera system.",
+        "stock": 150,
+        "image": "images/iphone16.jpg"
+    },
+    {
+        "id": 2,
+        "name": "MacBook Air M3 13-inch",
+        "price": 1799.00,
+        "category": "Laptops & Computers",
+        "description": "Apple MacBook Air with M3 chip, 8-core CPU, 8-core GPU, 8GB unified memory, 256GB SSD, and up to 18 hours battery life.",
+        "stock": 80,
+        "image": "images/macbookair.jpg"
+    },
+    {
+        "id": 3,
+        "name": "PlayStation 5 Slim Console",
+        "price": 649.00,
+        "category": "Gaming Consoles",
+        "description": "Sony PlayStation 5 Slim with 1TB SSD storage, ultra-high speed SSD, ray tracing, 3D audio, and backwards compatibility.",
+        "stock": 200,
+        "image": "images/ps5.jpg"
+    },
+    {
+        "id": 4,
+        "name": "Xbox Series X Console",
+        "price": 599.00,
+        "category": "Gaming Consoles",
+        "description": "Microsoft Xbox Series X with 1TB SSD, 4K gaming up to 120fps, true 4K resolution, and Smart Delivery technology.",
+        "stock": 180,
+        "image": "images/xbox.jpg"
+    },
+    {
+        "id": 5,
+        "name": "Nintendo Switch OLED Model",
+        "price": 449.00,
+        "category": "Gaming Consoles",
+        "description": "Nintendo Switch OLED with 7-inch OLED screen, 64GB internal storage, enhanced audio, and TV/Tabletop/Handheld modes.",
+        "stock": 160,
+        "image": "images/switch.jpg"
+    },
+    {
+        "id": 6,
+        "name": "AirPods Pro 2nd Generation",
+        "price": 349.00,
+        "category": "Audio & Headphones",
+        "description": "Apple AirPods Pro 2nd Gen with Active Noise Cancellation, Transparency Mode, MagSafe Charging Case, and up to 6 hours battery life.",
+        "stock": 250,
+        "image": "images/airpods.jpg"
+    },
+    {
+        "id": 7,
+        "name": "Sony WH-1000XM5 Headphones",
+        "price": 499.00,
+        "category": "Audio & Headphones",
+        "description": "Sony WH-1000XM5 wireless noise cancelling headphones with industry-leading noise cancellation, 30 hours battery life, and hands-free calling.",
+        "stock": 100,
+        "image": "images/sonyheadphones.jpg"
+    },
+    {
+        "id": 8,
+        "name": "Samsung 65\" 4K QLED TV",
+        "price": 1999.00,
+        "category": "TVs & Home Entertainment",
+        "description": "Samsung 65-inch QLED 4K Smart TV with Quantum Dot technology, 100% Color Volume, HDR10+, and built-in Tizen OS.",
+        "stock": 70,
+        "image": "images/samsungtv.jpg"
+    },
+    {
+        "id": 9,
+        "name": "LG 55\" OLED C4 TV",
+        "price": 1799.00,
+        "category": "TVs & Home Entertainment",
+        "description": "LG 55-inch OLED C4 4K Smart TV with self-lit OLED pixels, α9 AI Processor Gen7, Dolby Vision IQ, and webOS 24.",
+        "stock": 65,
+        "image": "images/lgoled.jpg"
+    },
+    {
+        "id": 10,
+        "name": "Logitech G Pro X Superlight 2 Mouse",
+        "price": 199.00,
+        "category": "Laptops & Computers",
+        "description": "Logitech G Pro X Superlight 2 wireless gaming mouse with LIGHTFORCE hybrid switches, HERO 25K sensor, and 60-hour battery life.",
+        "stock": 120,
+        "image": "images/logitechmouse.jpg"
+    },
+    {
+        "id": 11,
+        "name": "Samsung Galaxy S25 Ultra 256GB",
+        "price": 1449.00,
+        "category": "Smartphones",
+        "description": "Samsung Galaxy S25 Ultra with 256GB storage, 200MP camera, S Pen support, and titanium frame. The ultimate Android flagship experience.",
+        "stock": 100,
+        "image": "images/galaxys25.jpg"
+    },
+    {
+        "id": 12,
+        "name": "iPad Air M2 11-inch",
+        "price": 999.00,
+        "category": "Laptops & Computers",
+        "description": "Apple iPad Air with M2 chip, 11-inch Liquid Retina display, 128GB storage, Wi-Fi 6E, and support for Apple Pencil Pro.",
+        "stock": 90,
+        "image": "images/ipadair.jpg"
+    },
+    {
+        "id": 13,
+        "name": "Dell XPS 15 Laptop (2025)",
+        "price": 2499.00,
+        "category": "Laptops & Computers",
+        "description": "Dell XPS 15 with Intel Core Ultra 9 processor, 16GB RAM, 512GB SSD, 15.6-inch 3.5K OLED display, and NVIDIA GeForce RTX 4060.",
+        "stock": 45,
+        "image": "images/dellxps15.jpg"
+    },
+    {
+        "id": 14,
+        "name": "Apple Watch Series 10 GPS 46mm",
+        "price": 649.00,
+        "category": "Wearables",
+        "description": "Apple Watch Series 10 with larger always-on Retina display, advanced health monitoring, sleep apnea notifications, and faster charging.",
+        "stock": 130,
+        "image": "images/applewatch10.jpg"
+    },
+    {
+        "id": 15,
+        "name": "Samsung Galaxy Watch 7 44mm",
+        "price": 499.00,
+        "category": "Wearables",
+        "description": "Samsung Galaxy Watch 7 with BioActive Sensor, AI-powered health tracking, improved sleep analysis, and Wear OS powered by Samsung.",
+        "stock": 85,
+        "image": "images/galaxywatch7.jpg"
+    },
+    {
+        "id": 16,
+        "name": "Bose QuietComfort Ultra Earbuds",
+        "price": 379.00,
+        "category": "Audio & Headphones",
+        "description": "Bose QuietComfort Ultra Earbuds with world-class noise cancellation, Immersive Audio spatial sound, and up to 6 hours battery life.",
+        "stock": 95,
+        "image": "images/boseearbuds.jpg"
+    },
+    {
+        "id": 17,
+        "name": "Sonos Era 300 Speaker",
+        "price": 699.00,
+        "category": "Audio & Headphones",
+        "description": "Sonos Era 300 smart speaker with spatial audio, Dolby Atmos support, Wi-Fi 6 and Bluetooth 5.0 connectivity, and stunning room-filling sound.",
+        "stock": 60,
+        "image": "images/sonosera300.jpg"
+    },
+    {
+        "id": 18,
+        "name": "Meta Quest 3 128GB VR Headset",
+        "price": 649.00,
+        "category": "Gaming Consoles",
+        "description": "Meta Quest 3 mixed reality headset with 128GB storage, Snapdragon XR2 Gen 2 chip, 4K+ Infinite Display, and hundreds of VR games.",
+        "stock": 75,
+        "image": "images/metaquest3.jpg"
+    },
+    {
+        "id": 19,
+        "name": "Dyson V15 Detect Cordless Vacuum",
+        "price": 949.00,
+        "category": "Home Appliances",
+        "description": "Dyson V15 Detect with laser dust detection, piezo sensor for real-time particle counting, LCD display, and 60 minutes of fade-free suction.",
+        "stock": 40,
+        "image": "images/dysonv15.jpg"
+    },
+    {
+        "id": 20,
+        "name": "Google Nest Hub Max Smart Display",
+        "price": 299.00,
+        "category": "Smart Home",
+        "description": "Google Nest Hub Max with 10-inch HD smart display, built-in Nest Cam, Google Assistant, and smart home control center for all your devices.",
+        "stock": 110,
+        "image": "images/nesthubmax.jpg"
+    }
+]
